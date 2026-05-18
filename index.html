@@ -28,13 +28,27 @@
 
         /* Sidebar */
         #sidebar {
-            width: 320px;
+            width: 280px;
             background-color: var(--bg-card);
             border-right: 1px solid var(--border-color);
             padding: 20px 0;
             overflow-y: auto;
             position: fixed;
             height: 100vh;
+            z-index: 1000;
+            transition: transform 0.3s ease;
+        }
+
+        #sidebar-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 999;
+            backdrop-filter: blur(2px);
         }
 
         #sidebar h2 {
@@ -85,9 +99,36 @@
         /* Main Content */
         #main-content {
             flex: 1;
-            margin-left: 320px;
+            margin-left: 280px;
             padding: 40px;
             max-width: 900px;
+        }
+
+        #mobile-header {
+            display: none;
+            background-color: var(--bg-card);
+            padding: 15px 20px;
+            border-bottom: 1px solid var(--border-color);
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 900;
+        }
+
+        #mobile-header h2 {
+            margin: 0;
+            color: var(--primary);
+            font-size: 1.2rem;
+            margin-left: 15px;
+        }
+
+        #menu-toggle {
+            background: none;
+            border: none;
+            color: var(--text-main);
+            font-size: 1.5rem;
+            cursor: pointer;
+            padding: 0;
         }
 
         /* Markdown Styles */
@@ -147,15 +188,45 @@
             border-radius: 4px;
         }
 
-        /* Mobile */
-        @media (max-width: 768px) {
+        /* Responsive (Tablet & Mobile) */
+        @media (max-width: 1024px) {
             body { flex-direction: column; }
-            #sidebar { width: 100%; position: static; height: auto; border-right: none; border-bottom: 1px solid var(--border-color); }
-            #main-content { margin-left: 0; padding: 20px; }
+            
+            #mobile-header {
+                display: flex;
+            }
+
+            #sidebar {
+                transform: translateX(-100%);
+            }
+            
+            #sidebar h2 {
+                display: none;
+            }
+
+            #sidebar.open {
+                transform: translateX(0);
+            }
+
+            #sidebar-overlay.show {
+                display: block;
+            }
+
+            #main-content {
+                margin-left: 0;
+                padding: 20px;
+            }
         }
     </style>
 </head>
 <body>
+
+    <div id="mobile-header">
+        <button id="menu-toggle">☰</button>
+        <h2>🚀 Gin Docs VN</h2>
+    </div>
+
+    <div id="sidebar-overlay"></div>
 
     <div id="sidebar">
         <h2>🚀 Gin Docs VN</h2>
@@ -309,6 +380,28 @@
             const hash = window.location.hash.substring(1);
             const page = hash ? hash : 'introduction';
             loadContent(page);
+
+            // Responsive Sidebar Logic
+            const menuToggle = document.getElementById('menu-toggle');
+            const sidebar = document.getElementById('sidebar');
+            const overlay = document.getElementById('sidebar-overlay');
+
+            function toggleMenu() {
+                sidebar.classList.toggle('open');
+                overlay.classList.toggle('show');
+            }
+
+            menuToggle.addEventListener('click', toggleMenu);
+            overlay.addEventListener('click', toggleMenu);
+
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.addEventListener('click', () => {
+                    if (window.innerWidth <= 1024) {
+                        sidebar.classList.remove('open');
+                        overlay.classList.remove('show');
+                    }
+                });
+            });
         });
     </script>
 </body>
