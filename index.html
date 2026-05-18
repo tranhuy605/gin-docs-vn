@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tài Liệu Gin Framework Tiếng Việt</title>
+    <link rel="shortcut icon" href="favicon.ico" type="image/x-icon"/>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <style>
+        :root {
+            --bg-dark: #0F172A;
+            --bg-card: #1E293B;
+            --bg-card-hover: #334155;
+            --primary: #06B6D4;
+            --text-main: #E2E8F0;
+            --text-muted: #94A3B8;
+            --border-color: #334155;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            margin: 0;
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar */
+        #sidebar {
+            width: 320px;
+            background-color: var(--bg-card);
+            border-right: 1px solid var(--border-color);
+            padding: 20px 0;
+            overflow-y: auto;
+            position: fixed;
+            height: 100vh;
+        }
+
+        #sidebar h2 {
+            padding: 0 20px;
+            color: var(--primary);
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            margin-top: 0;
+        }
+
+        .nav-group {
+            margin-bottom: 10px;
+        }
+
+        .nav-title {
+            padding: 8px 20px;
+            font-weight: 600;
+            color: var(--text-main);
+            font-size: 1.05rem;
+            cursor: pointer;
+            display: block;
+            text-decoration: none;
+        }
+
+        .nav-title:hover {
+            color: var(--primary);
+        }
+
+        .nav-item {
+            display: block;
+            padding: 6px 20px 6px 35px;
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: background 0.2s;
+            font-size: 0.95rem;
+        }
+        
+        .nav-item.sub {
+            padding-left: 50px;
+        }
+
+        .nav-item:hover, .nav-item.active {
+            background-color: var(--bg-card-hover);
+            color: var(--primary);
+            border-right: 3px solid var(--primary);
+        }
+
+        /* Main Content */
+        #main-content {
+            flex: 1;
+            margin-left: 320px;
+            padding: 40px;
+            max-width: 900px;
+        }
+
+        /* Markdown Styles */
+        #content {
+            line-height: 1.6;
+            font-size: 1.1rem;
+        }
+
+        #content h1, #content h2, #content h3 {
+            color: #fff;
+            margin-top: 1.5em;
+        }
+
+        #content h1 { font-size: 2.2rem; border-bottom: 1px solid var(--border-color); padding-bottom: 10px; }
+        #content h2 { font-size: 1.8rem; }
+        #content h3 { font-size: 1.4rem; }
+
+        #content p { margin-bottom: 1.2em; }
+
+        #content pre {
+            background-color: #0d1117;
+            padding: 15px;
+            border-radius: 8px;
+            overflow-x: auto;
+            border: 1px solid var(--border-color);
+        }
+
+        #content code {
+            font-family: "Fira Code", monospace, Consolas;
+            background-color: rgba(255,255,255,0.1);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.9em;
+        }
+
+        #content pre code {
+            background-color: transparent;
+            padding: 0;
+        }
+
+        #content a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        #content a:hover {
+            text-decoration: underline;
+        }
+
+        #content blockquote {
+            border-left: 4px solid var(--primary);
+            margin: 0;
+            padding-left: 15px;
+            color: var(--text-muted);
+            background: rgba(6, 182, 212, 0.1);
+            padding: 10px 15px;
+            border-radius: 4px;
+        }
+
+        /* Mobile */
+        @media (max-width: 768px) {
+            body { flex-direction: column; }
+            #sidebar { width: 100%; position: static; height: auto; border-right: none; border-bottom: 1px solid var(--border-color); }
+            #main-content { margin-left: 0; padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="sidebar">
+        <h2>🚀 Gin Docs VN</h2>
+        
+        <a href="#introduction" class="nav-title nav-item" onclick="loadContent('introduction')">Introduction</a>
+        <a href="#quickstart" class="nav-title nav-item" onclick="loadContent('quickstart')">Quickstart</a>
+
+        <div class="nav-group">
+            <div class="nav-title">Routing ▾</div>
+            <a href="#using-http-method" class="nav-item" onclick="loadContent('using-http-method')">Using HTTP method</a>
+            <a href="#parameters-in-path" class="nav-item" onclick="loadContent('parameters-in-path')">Parameters in path</a>
+            <a href="#query-string-parameters" class="nav-item" onclick="loadContent('query-string-parameters')">Query string parameters</a>
+            <a href="#routing" class="nav-item" onclick="loadContent('routing')">Routing</a>
+            <a href="#multipart-urlencoded-form" class="nav-item" onclick="loadContent('multipart-urlencoded-form')">Multipart/Urlencoded form</a>
+            <a href="#query-and-post-form" class="nav-item" onclick="loadContent('query-and-post-form')">Query and post form</a>
+            <a href="#map-as-querystring-or-postform" class="nav-item" onclick="loadContent('map-as-querystring-or-postform')">Map as querystring or postform</a>
+            
+            <div class="nav-title" style="font-size: 0.95rem; padding-left: 35px;">Upload Files ▾</div>
+            <a href="#upload-files" class="nav-item sub" onclick="loadContent('upload-files')">Upload Files</a>
+            <a href="#single-file" class="nav-item sub" onclick="loadContent('single-file')">Single file</a>
+            <a href="#multiple-files" class="nav-item sub" onclick="loadContent('multiple-files')">Multiple files</a>
+            <a href="#limit-upload-size" class="nav-item sub" onclick="loadContent('limit-upload-size')">Limit upload size</a>
+
+            <a href="#grouping-routes" class="nav-item" onclick="loadContent('grouping-routes')">Grouping routes</a>
+            <a href="#redirects" class="nav-item" onclick="loadContent('redirects')">Redirects</a>
+            <a href="#api-design-patterns" class="nav-item" onclick="loadContent('api-design-patterns')">API Design Patterns</a>
+        </div>
+        
+        <div class="nav-group">
+            <div class="nav-title">Binding ▾</div>
+            <a href="#model-binding-and-validation" class="nav-item" onclick="loadContent('model-binding-and-validation')">Model binding and validation</a>
+            <a href="#custom-validators" class="nav-item" onclick="loadContent('custom-validators')">Custom validators</a>
+            <a href="#only-bind-query-string" class="nav-item" onclick="loadContent('only-bind-query-string')">Only bind query string</a>
+            <a href="#binding" class="nav-item" onclick="loadContent('binding')">Binding</a>
+            <a href="#bind-query-string-or-post-data" class="nav-item" onclick="loadContent('bind-query-string-or-post-data')">Bind query string or post data</a>
+            <a href="#bind-default-values-for-form-fields" class="nav-item" onclick="loadContent('bind-default-values-for-form-fields')">Bind default values for form fields</a>
+            <a href="#collection-format-for-arrays" class="nav-item" onclick="loadContent('collection-format-for-arrays')">Collection format for arrays</a>
+            <a href="#bind-uri" class="nav-item" onclick="loadContent('bind-uri')">Bind Uri</a>
+            <a href="#bind-custom-unmarshaler" class="nav-item" onclick="loadContent('bind-custom-unmarshaler')">Bind custom unmarshaler</a>
+            <a href="#bind-header" class="nav-item" onclick="loadContent('bind-header')">Bind header</a>
+            <a href="#bind-html-checkboxes" class="nav-item" onclick="loadContent('bind-html-checkboxes')">Bind html checkboxes</a>
+            <a href="#multipart-urlencoded-binding" class="nav-item" onclick="loadContent('multipart-urlencoded-binding')">Multipart/Urlencoded binding</a>
+            <a href="#bind-form-data-request-with-custom-struct" class="nav-item" onclick="loadContent('bind-form-data-request-with-custom-struct')">Bind form-data request with custom struct</a>
+            <a href="#try-to-bind-body-into-different-structs" class="nav-item" onclick="loadContent('try-to-bind-body-into-different-structs')">Try to bind body into different structs</a>
+            <a href="#bind-form-data-with-custom-struct-tag" class="nav-item" onclick="loadContent('bind-form-data-with-custom-struct-tag')">Bind form-data with custom struct tag</a>
+        </div>
+
+        <div class="nav-group">
+            <div class="nav-title">Rendering ▾</div>
+            <a href="#xml-json-yaml-protobuf-rendering" class="nav-item" onclick="loadContent('xml-json-yaml-protobuf-rendering')">XML/JSON/YAML/ProtoBuf rendering</a>
+            <a href="#securejson" class="nav-item" onclick="loadContent('securejson')">SecureJSON</a>
+            <a href="#jsonp" class="nav-item" onclick="loadContent('jsonp')">JSONP</a>
+            <a href="#asciijson" class="nav-item" onclick="loadContent('asciijson')">AsciiJSON</a>
+            <a href="#rendering" class="nav-item" onclick="loadContent('rendering')">Rendering</a>
+            <a href="#purejson" class="nav-item" onclick="loadContent('purejson')">PureJSON</a>
+            <a href="#serving-static-files" class="nav-item" onclick="loadContent('serving-static-files')">Serving static files</a>
+            <a href="#serving-data-from-file" class="nav-item" onclick="loadContent('serving-data-from-file')">Serving data from file</a>
+            <a href="#serving-data-from-reader" class="nav-item" onclick="loadContent('serving-data-from-reader')">Serving data from reader</a>
+            <a href="#html-rendering" class="nav-item" onclick="loadContent('html-rendering')">HTML rendering</a>
+            <a href="#multiple-template" class="nav-item" onclick="loadContent('multiple-template')">Multitemplate</a>
+            <a href="#bind-single-binary" class="nav-item" onclick="loadContent('bind-single-binary')">Build a single binary with templates</a>
+        </div>
+
+        <div class="nav-group">
+            <div class="nav-title">Middleware ▾</div>
+            <a href="#without-middleware" class="nav-item" onclick="loadContent('without-middleware')">Without middleware by default</a>
+            <a href="#using-middleware" class="nav-item" onclick="loadContent('using-middleware')">Using middleware</a>
+            <a href="#custom-middleware" class="nav-item" onclick="loadContent('custom-middleware')">Custom Middleware</a>
+            <a href="#error-handling-middleware" class="nav-item" onclick="loadContent('error-handling-middleware')">Error handling middleware</a>
+            <a href="#using-basicauth-middleware" class="nav-item" onclick="loadContent('using-basicauth-middleware')">Using BasicAuth middleware</a>
+            <a href="#middleware" class="nav-item" onclick="loadContent('middleware')">Middleware</a>
+            <a href="#goroutines-inside-a-middleware" class="nav-item" onclick="loadContent('goroutines-inside-a-middleware')">Goroutines inside a middleware</a>
+            <a href="#security-headers" class="nav-item" onclick="loadContent('security-headers')">Security Headers</a>
+            <a href="#security-guide" class="nav-item" onclick="loadContent('security-guide')">Security Best Practices</a>
+            <a href="#session-management" class="nav-item" onclick="loadContent('session-management')">Session Management</a>
+            <a href="#dependency-injection" class="nav-item" onclick="loadContent('dependency-injection')">Dependency Injection Patterns</a>
+        </div>
+        
+        <div class="nav-group">
+            <div class="nav-title">Logging ▾</div>
+            <a href="#write-log" class="nav-item" onclick="loadContent('write-log')">How to write log file</a>
+            <a href="#custom-log-format" class="nav-item" onclick="loadContent('custom-log-format')">Custom log file</a>
+            <a href="#skip-logging" class="nav-item" onclick="loadContent('skip-logging')">Skip logging</a>
+            <a href="#controlling-log-output-coloring" class="nav-item" onclick="loadContent('controlling-log-output-coloring')">Controlling Log output coloring</a>
+            <a href="#avoid-logging-query-strings" class="nav-item" onclick="loadContent('avoid-logging-query-strings')">Avoid logging query strings</a>
+            <a href="#define-format-for-the-log-of-routes" class="nav-item" onclick="loadContent('define-format-for-the-log-of-routes')">Define format for the log of routes</a>
+            <a href="#logging" class="nav-item" onclick="loadContent('logging')">Logging</a>
+            <a href="#structured-logging" class="nav-item" onclick="loadContent('structured-logging')">Structured Logging</a>
+        </div>
+
+        <div class="nav-group">
+            <div class="nav-title">Server Configuration ▾</div>
+            <a href="#custom-http-configuration" class="nav-item" onclick="loadContent('custom-http-configuration')">Custom HTTP configuration</a>
+            <a href="#custom-json-codec-at-runtime" class="nav-item" onclick="loadContent('custom-json-codec-at-runtime')">Custom JSON codec at runtime</a>
+            <a href="#support-lets-encrypt" class="nav-item" onclick="loadContent('support-lets-encrypt')">Support Let's Encrypt</a>
+            <a href="#run-multiple-service" class="nav-item" onclick="loadContent('run-multiple-service')">Run multiple service</a>
+            <a href="#graceful-restart-or-stop" class="nav-item" onclick="loadContent('graceful-restart-or-stop')">Graceful restart or stop</a>
+            <a href="#http2-server-push" class="nav-item" onclick="loadContent('http2-server-push')">HTTP2 server push</a>
+            <a href="#cookie" class="nav-item" onclick="loadContent('cookie')">Cookie</a>
+            <a href="#server-configuration" class="nav-item" onclick="loadContent('server-configuration')">Server Configuration</a>
+            <a href="#trusted-proxies" class="nav-item" onclick="loadContent('trusted-proxies')">Trusted proxies</a>
+            <a href="#websocket" class="nav-item" onclick="loadContent('websocket')">WebSocket Support</a>
+            <a href="#database" class="nav-item" onclick="loadContent('database')">Database Integration</a>
+            <a href="#context" class="nav-item" onclick="loadContent('context')">Context and Cancellation</a>
+            <a href="#health-check" class="nav-item" onclick="loadContent('health-check')">Health Checks</a>
+            <a href="#metrics" class="nav-item" onclick="loadContent('metrics')">Metrics and Monitoring</a>
+        </div>
+
+        <a href="#testing" class="nav-title nav-item" onclick="loadContent('testing')">Testing</a>
+        <a href="#deployment" class="nav-title nav-item" onclick="loadContent('deployment')">Deployment</a>
+
+        <div class="nav-group">
+            <div class="nav-title">Build Tags ▾</div>
+            <a href="#build-with-json-replacement" class="nav-item" onclick="loadContent('build-with-json-replacement')">Build with JSON replacement</a>
+            <a href="#build-without-msgpack" class="nav-item" onclick="loadContent('build-without-msgpack')">Build without MsgPack</a>
+            <a href="#build-tags" class="nav-item" onclick="loadContent('build-tags')">Build Tags</a>
+        </div>
+
+        <a href="#benchmarks" class="nav-title nav-item" onclick="loadContent('benchmarks')">Benchmarks</a>
+        <a href="#learning-resources" class="nav-title nav-item" onclick="loadContent('learning-resources')">Learning Resources</a>
+        <a href="#users" class="nav-title nav-item" onclick="loadContent('users')">Users</a>
+        <a href="#faq" class="nav-title nav-item" onclick="loadContent('faq')">FAQ</a>
+
+    </div>
+
+    <div id="main-content">
+        <div id="content">Đang tải nội dung...</div>
+    </div>
+
+    <script>
+        async function loadContent(page) {
+            window.location.hash = page;
+            document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+            const activeLink = document.querySelector(`.nav-item[href="#${page}"]`);
+            if (activeLink) activeLink.classList.add('active');
+
+            const contentDiv = document.getElementById('content');
+            try {
+                const response = await fetch(`docs/${page}.md?t=${new Date().getTime()}`);
+                if (!response.ok) throw new Error('Chưa có bản dịch cho phần này!');
+                
+                const markdown = await response.text();
+                contentDiv.innerHTML = marked.parse(markdown);
+                window.scrollTo(0, 0);
+            } catch (error) {
+                contentDiv.innerHTML = `<h1>Đang cập nhật... 🚧</h1><p>Bản dịch cho bài <b>${page}</b> đang được hoàn thiện. Bạn có thể yêu cầu AI dịch bài này!</p>`;
+            }
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            const hash = window.location.hash.substring(1);
+            const page = hash ? hash : 'introduction';
+            loadContent(page);
+        });
+    </script>
+</body>
+</html>
